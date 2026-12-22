@@ -1,0 +1,4585 @@
+{
+  "base_path": "https://app.cloudthinker.io/api/public",
+  "operations": [
+    {
+      "id": "approvals.requests.decide",
+      "module": "approvals",
+      "resource": "requests",
+      "verb": "decide",
+      "cli": {
+        "module": "approvals",
+        "resource": "requests",
+        "verb": "decide"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/approvals/requests/{request_id}/decision",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "request_id",
+          "flag": "request-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Approval request id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "ApprovalDecisionCreate",
+        "required": true
+      },
+      "response": "ApprovalRequest",
+      "paginated": false,
+      "permission": "agent_policy:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Answer an approval request: approve or deny it as yourself."
+    },
+    {
+      "id": "approvals.requests.get",
+      "module": "approvals",
+      "resource": "requests",
+      "verb": "get",
+      "cli": {
+        "module": "approvals",
+        "resource": "requests",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/approvals/requests/{request_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "request_id",
+          "flag": "request-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Approval request id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "ApprovalRequest",
+      "paginated": false,
+      "permission": "agent_policy:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one approval request: the exact action, requester and expiry."
+    },
+    {
+      "id": "approvals.requests.list",
+      "module": "approvals",
+      "resource": "requests",
+      "verb": "list",
+      "cli": {
+        "module": "approvals",
+        "resource": "requests",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/approvals/requests",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "kind",
+          "flag": "kind",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "agent_cli_write",
+                "connection_exec_write",
+                "chat_tool_call",
+                "subagent",
+                "runbook_execution"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these kinds."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ApprovalRequestPage",
+      "paginated": true,
+      "permission": "agent_policy:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List pending approval requests I can answer."
+    },
+    {
+      "id": "chat.conversations.list",
+      "module": "chat",
+      "resource": "conversations",
+      "verb": "list",
+      "cli": {
+        "module": "chat",
+        "resource": "conversations",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/chat/conversations",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "query",
+          "flag": "query",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text to find in titles, messages, tool names, inputs and outputs."
+        },
+        {
+          "name": "match",
+          "flag": "match",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "literal",
+              "regex",
+              "fuzzy"
+            ]
+          },
+          "format": null,
+          "description": "How `query` matches."
+        },
+        {
+          "name": "since",
+          "flag": "since",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Only conversations at or after this time."
+        },
+        {
+          "name": "until",
+          "flag": "until",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Only conversations before this time."
+        },
+        {
+          "name": "type",
+          "flag": "type",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "format": null,
+          "description": "Only these types, for example `chat` or `rca`."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ConversationPage",
+      "paginated": true,
+      "permission": "operate:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List or search past conversations."
+    },
+    {
+      "id": "chat.runs.cancel",
+      "module": "chat",
+      "resource": "runs",
+      "verb": "cancel",
+      "cli": {
+        "module": "chat",
+        "resource": "runs",
+        "verb": "cancel"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/chat/runs/{run_id}/cancel",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "run_id",
+          "flag": "run-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Run id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "ChatRun",
+      "paginated": false,
+      "permission": "chat:stream",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Cancel an agent run that is still active."
+    },
+    {
+      "id": "chat.runs.create",
+      "module": "chat",
+      "resource": "runs",
+      "verb": "create",
+      "cli": {
+        "module": "chat",
+        "resource": "runs",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/chat/runs",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "ChatRunCreate",
+        "required": true
+      },
+      "response": "ChatRun",
+      "paginated": false,
+      "permission": "chat:stream",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Ask CloudThinker: start an agent run, or continue a conversation."
+    },
+    {
+      "id": "chat.runs.get",
+      "module": "chat",
+      "resource": "runs",
+      "verb": "get",
+      "cli": {
+        "module": "chat",
+        "resource": "runs",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/chat/runs/{run_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "run_id",
+          "flag": "run-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Run id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "ChatRun",
+      "paginated": false,
+      "permission": "chat:stream",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get a run's status and, when finished, its answer."
+    },
+    {
+      "id": "chat.runs.list",
+      "module": "chat",
+      "resource": "runs",
+      "verb": "list",
+      "cli": {
+        "module": "chat",
+        "resource": "runs",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/chat/runs",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "conversation_id",
+          "flag": "conversation-id",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Only runs in this conversation."
+        },
+        {
+          "name": "status",
+          "flag": "status",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "pending",
+                "running",
+                "succeeded",
+                "failed",
+                "required_approval",
+                "cancelled"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only runs in these statuses."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ChatRunPage",
+      "paginated": true,
+      "permission": "chat:stream",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List my recent API runs, newest first."
+    },
+    {
+      "id": "chat.transcripts.get",
+      "module": "chat",
+      "resource": "transcripts",
+      "verb": "get",
+      "cli": {
+        "module": "chat",
+        "resource": "transcripts",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/chat/transcripts/{conversation_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "conversation_id",
+          "flag": "conversation-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Conversation id."
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Newest messages to return."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ChatTranscript",
+      "paginated": false,
+      "permission": "operate:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Read a past conversation: messages, tool calls and totals."
+    },
+    {
+      "id": "connections.executions.cancel",
+      "module": "connections",
+      "resource": "executions",
+      "verb": "cancel",
+      "cli": {
+        "module": "connections",
+        "resource": "executions",
+        "verb": "cancel"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/connections/executions/{execution_id}/cancel",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "execution_id",
+          "flag": "execution-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Direct Connection execution id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "ConnectionExecution",
+      "paginated": false,
+      "permission": "connectors:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Cancel a running background direct Connection execution."
+    },
+    {
+      "id": "connections.executions.get",
+      "module": "connections",
+      "resource": "executions",
+      "verb": "get",
+      "cli": {
+        "module": "connections",
+        "resource": "executions",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/connections/executions/{execution_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "execution_id",
+          "flag": "execution-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Direct Connection execution id."
+        }
+      ],
+      "query_params": [
+        {
+          "name": "since",
+          "flag": "since",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 0.0,
+            "maximum": 1000000000.0
+          },
+          "format": null,
+          "description": "Byte/chunk cursor for polling background execution output."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ConnectionExecution",
+      "paginated": false,
+      "permission": "connectors:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get a direct Connection execution and poll background output."
+    },
+    {
+      "id": "connections.reads.create",
+      "module": "connections",
+      "resource": "reads",
+      "verb": "create",
+      "cli": {
+        "module": "connections",
+        "resource": "reads",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/connections/reads",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "ConnectionReadCreate",
+        "required": true
+      },
+      "response": "ConnectionExecution",
+      "paginated": false,
+      "permission": "connectors:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Run a direct read-only script against explicit workspace Connections."
+    },
+    {
+      "id": "connections.targets.list",
+      "module": "connections",
+      "resource": "targets",
+      "verb": "list",
+      "cli": {
+        "module": "connections",
+        "resource": "targets",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/connections/targets",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "ConnectionTargetList",
+      "paginated": false,
+      "permission": "connectors:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List Connections eligible for direct execution and their read/write capabilities."
+    },
+    {
+      "id": "connections.writes.create",
+      "module": "connections",
+      "resource": "writes",
+      "verb": "create",
+      "cli": {
+        "module": "connections",
+        "resource": "writes",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/connections/writes",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "ConnectionWriteCreate",
+        "required": true
+      },
+      "response": "ConnectionExecution",
+      "paginated": false,
+      "permission": "connectors:edit",
+      "confirm": true,
+      "deprecated": false,
+      "summary": "Request a direct write script against explicit workspace Connections."
+    },
+    {
+      "id": "connections.writes.resume",
+      "module": "connections",
+      "resource": "writes",
+      "verb": "resume",
+      "cli": {
+        "module": "connections",
+        "resource": "writes",
+        "verb": "resume"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/connections/writes/{execution_id}/resume",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "execution_id",
+          "flag": "execution-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Direct Connection execution id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "ConnectionWriteResume",
+        "required": false
+      },
+      "response": "ConnectionExecution",
+      "paginated": false,
+      "permission": "connectors:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Resume an approved direct Connection write once as its requester."
+    },
+    {
+      "id": "cyber.apps.get",
+      "module": "cyber",
+      "resource": "apps",
+      "verb": "get",
+      "cli": {
+        "module": "cyber",
+        "resource": "apps",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/cyber/apps/{app_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "app_id",
+          "flag": "app-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "App id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "CyberApp",
+      "paginated": false,
+      "permission": "appsec:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one pentest app."
+    },
+    {
+      "id": "cyber.apps.list",
+      "module": "cyber",
+      "resource": "apps",
+      "verb": "list",
+      "cli": {
+        "module": "cyber",
+        "resource": "apps",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/cyber/apps",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "CyberAppPage",
+      "paginated": true,
+      "permission": "appsec:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List pentest apps with severity counts and coverage."
+    },
+    {
+      "id": "cyber.audits.create",
+      "module": "cyber",
+      "resource": "audits",
+      "verb": "create",
+      "cli": {
+        "module": "cyber",
+        "resource": "audits",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/cyber/audits",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "CodeAuditStart",
+        "required": true
+      },
+      "response": "CodeAuditStarted",
+      "paginated": false,
+      "permission": "appsec:run",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Start a static code audit of a tag from CI."
+    },
+    {
+      "id": "cyber.audits.get",
+      "module": "cyber",
+      "resource": "audits",
+      "verb": "get",
+      "cli": {
+        "module": "cyber",
+        "resource": "audits",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/cyber/audits/{audit_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "audit_id",
+          "flag": "audit-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Audit id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "CodeAudit",
+      "paginated": false,
+      "permission": "appsec:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one code audit run: status, outcome, top priorities."
+    },
+    {
+      "id": "cyber.branches.findings",
+      "module": "cyber",
+      "resource": "branches",
+      "verb": "findings",
+      "cli": {
+        "module": "cyber",
+        "resource": "branches",
+        "verb": "findings"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/cyber/branches/{branch_id}/findings",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "branch_id",
+          "flag": "branch-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Branch id."
+        }
+      ],
+      "query_params": [
+        {
+          "name": "status",
+          "flag": "status",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "needs_verification",
+                "confirmed",
+                "false_positive",
+                "fixed_undetected",
+                "fixed",
+                "dismissed"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these statuses."
+        },
+        {
+          "name": "severity",
+          "flag": "severity",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "format": null,
+          "description": "Only this severity."
+        },
+        {
+          "name": "source",
+          "flag": "source",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "sast",
+              "security_review"
+            ]
+          },
+          "format": null,
+          "description": "Only findings from this source."
+        },
+        {
+          "name": "triage",
+          "flag": "triage",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "none",
+              "in_progress",
+              "awaiting_retest"
+            ]
+          },
+          "format": null,
+          "description": "Only this triage state."
+        },
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the title or file path."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "CodeAuditFindingPage",
+      "paginated": true,
+      "permission": "appsec:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List code audit findings on a branch."
+    },
+    {
+      "id": "cyber.branches.get",
+      "module": "cyber",
+      "resource": "branches",
+      "verb": "get",
+      "cli": {
+        "module": "cyber",
+        "resource": "branches",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/cyber/branches/{branch_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "branch_id",
+          "flag": "branch-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Branch id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "CodeAuditBranchDetail",
+      "paginated": false,
+      "permission": "appsec:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one audited branch: latest audit and finding counts."
+    },
+    {
+      "id": "cyber.branches.list",
+      "module": "cyber",
+      "resource": "branches",
+      "verb": "list",
+      "cli": {
+        "module": "cyber",
+        "resource": "branches",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/cyber/branches",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the repository path or branch."
+        },
+        {
+          "name": "state",
+          "flag": "state",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "running",
+              "complete",
+              "failed",
+              "partial",
+              "verification_pending"
+            ]
+          },
+          "format": null,
+          "description": "Only this audit state."
+        },
+        {
+          "name": "posture",
+          "flag": "posture",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "confirmed",
+              "incomplete",
+              "needs_verification",
+              "never_scanned",
+              "stale",
+              "no_findings"
+            ]
+          },
+          "format": null,
+          "description": "Only this posture."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "CodeAuditBranchPage",
+      "paginated": true,
+      "permission": "appsec:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List audited branches and their security posture."
+    },
+    {
+      "id": "cyber.findings.get",
+      "module": "cyber",
+      "resource": "findings",
+      "verb": "get",
+      "cli": {
+        "module": "cyber",
+        "resource": "findings",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/cyber/findings/{finding_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "finding_id",
+          "flag": "finding-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Finding id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "PentestFindingDetail",
+      "paginated": false,
+      "permission": "appsec:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one pentest finding with evidence."
+    },
+    {
+      "id": "cyber.findings.list",
+      "module": "cyber",
+      "resource": "findings",
+      "verb": "list",
+      "cli": {
+        "module": "cyber",
+        "resource": "findings",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/cyber/findings",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "app_id",
+          "flag": "app-id",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Only this app."
+        },
+        {
+          "name": "severity",
+          "flag": "severity",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "format": null,
+          "description": "Only this severity."
+        },
+        {
+          "name": "status",
+          "flag": "status",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "confirmed",
+              "fixed",
+              "dismissed",
+              "needs_verification"
+            ]
+          },
+          "format": null,
+          "description": "Only this status."
+        },
+        {
+          "name": "owasp",
+          "flag": "owasp",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "OWASP category, for example `A01`."
+        },
+        {
+          "name": "triage",
+          "flag": "triage",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "none",
+              "in_progress",
+              "awaiting_retest"
+            ]
+          },
+          "format": null,
+          "description": "Only this triage state."
+        },
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the title."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "PentestFindingPage",
+      "paginated": true,
+      "permission": "appsec:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List pentest findings."
+    },
+    {
+      "id": "events.endpoints.create",
+      "module": "events",
+      "resource": "endpoints",
+      "verb": "create",
+      "cli": {
+        "module": "events",
+        "resource": "endpoints",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/events/endpoints",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "EventEndpointCreate",
+        "required": true
+      },
+      "response": "EventEndpointCreated",
+      "paginated": false,
+      "permission": "webhooks:manage",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Create an event endpoint: subscribe an HTTPS address to signed events."
+    },
+    {
+      "id": "events.endpoints.delete",
+      "module": "events",
+      "resource": "endpoints",
+      "verb": "delete",
+      "cli": {
+        "module": "events",
+        "resource": "endpoints",
+        "verb": "delete"
+      },
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/events/endpoints/{endpoint_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "endpoint_id",
+          "flag": "endpoint-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Event endpoint id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "EventEndpoint",
+      "paginated": false,
+      "permission": "webhooks:manage",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Delete an event endpoint: stop deliveries and remove their history."
+    },
+    {
+      "id": "events.endpoints.deliveries",
+      "module": "events",
+      "resource": "endpoints",
+      "verb": "deliveries",
+      "cli": {
+        "module": "events",
+        "resource": "endpoints",
+        "verb": "deliveries"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/events/endpoints/{endpoint_id}/deliveries",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "endpoint_id",
+          "flag": "endpoint-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Event endpoint id."
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "EventDeliveryPage",
+      "paginated": true,
+      "permission": "webhooks:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List deliveries: recent events sent to an endpoint and their outcome."
+    },
+    {
+      "id": "events.endpoints.get",
+      "module": "events",
+      "resource": "endpoints",
+      "verb": "get",
+      "cli": {
+        "module": "events",
+        "resource": "endpoints",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/events/endpoints/{endpoint_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "endpoint_id",
+          "flag": "endpoint-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Event endpoint id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "EventEndpoint",
+      "paginated": false,
+      "permission": "webhooks:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get an event endpoint: its address, events and state."
+    },
+    {
+      "id": "events.endpoints.list",
+      "module": "events",
+      "resource": "endpoints",
+      "verb": "list",
+      "cli": {
+        "module": "events",
+        "resource": "endpoints",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/events/endpoints",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "EventEndpointPage",
+      "paginated": true,
+      "permission": "webhooks:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List event endpoints: every subscription in the workspace."
+    },
+    {
+      "id": "events.endpoints.retry_delivery",
+      "module": "events",
+      "resource": "endpoints",
+      "verb": "retry_delivery",
+      "cli": {
+        "module": "events",
+        "resource": "endpoints",
+        "verb": "retry-delivery"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/events/endpoints/{endpoint_id}/deliveries/{delivery_id}/retries",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "endpoint_id",
+          "flag": "endpoint-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Event endpoint id."
+        },
+        {
+          "name": "delivery_id",
+          "flag": "delivery-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Delivery id from `events.endpoints.deliveries`."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "EventDelivery",
+      "paginated": false,
+      "permission": "webhooks:manage",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Send a delivery again: queue a delivered or failed delivery for a fresh round of attempts."
+    },
+    {
+      "id": "events.endpoints.rotate_secret",
+      "module": "events",
+      "resource": "endpoints",
+      "verb": "rotate_secret",
+      "cli": {
+        "module": "events",
+        "resource": "endpoints",
+        "verb": "rotate-secret"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/events/endpoints/{endpoint_id}/secret-rotations",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "endpoint_id",
+          "flag": "endpoint-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Event endpoint id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "EventEndpointSecret",
+      "paginated": false,
+      "permission": "webhooks:manage",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Rotate the signing secret: issue a new one and keep the old one valid for 24 hours."
+    },
+    {
+      "id": "events.endpoints.test",
+      "module": "events",
+      "resource": "endpoints",
+      "verb": "test",
+      "cli": {
+        "module": "events",
+        "resource": "endpoints",
+        "verb": "test"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/events/endpoints/{endpoint_id}/tests",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "endpoint_id",
+          "flag": "endpoint-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Event endpoint id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "EventDelivery",
+      "paginated": false,
+      "permission": "webhooks:manage",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Send a test event: deliver a signed `ping` to the endpoint."
+    },
+    {
+      "id": "events.endpoints.update",
+      "module": "events",
+      "resource": "endpoints",
+      "verb": "update",
+      "cli": {
+        "module": "events",
+        "resource": "endpoints",
+        "verb": "update"
+      },
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/events/endpoints/{endpoint_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "endpoint_id",
+          "flag": "endpoint-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Event endpoint id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "EventEndpointUpdate",
+        "required": true
+      },
+      "response": "EventEndpoint",
+      "paginated": false,
+      "permission": "webhooks:manage",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Update an event endpoint: change its address, events, description or state."
+    },
+    {
+      "id": "events.events.list",
+      "module": "events",
+      "resource": "events",
+      "verb": "list",
+      "cli": {
+        "module": "events",
+        "resource": "events",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/events",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        },
+        {
+          "name": "type",
+          "flag": "type",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "incident.opened",
+              "incident.status_changed",
+              "incident.resolved",
+              "investigation.completed",
+              "fix.proposed",
+              "approval.requested",
+              "run.finished"
+            ]
+          },
+          "format": null,
+          "description": null
+        },
+        {
+          "name": "created_after",
+          "flag": "created-after",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Exclusive lower bound on the earliest retained delivery creation time. Must include a timezone."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "EventHistoryPage",
+      "paginated": true,
+      "permission": "webhooks:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List retained workspace events"
+    },
+    {
+      "id": "guardrails.patterns.create",
+      "module": "guardrails",
+      "resource": "patterns",
+      "verb": "create",
+      "cli": {
+        "module": "guardrails",
+        "resource": "patterns",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/guardrails/patterns",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "GuardrailPatternCreate",
+        "required": true
+      },
+      "response": "GuardrailPattern",
+      "paginated": false,
+      "permission": "guardrails_workspace:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Add a custom pattern: mask matching values before agents see them."
+    },
+    {
+      "id": "guardrails.patterns.delete",
+      "module": "guardrails",
+      "resource": "patterns",
+      "verb": "delete",
+      "cli": {
+        "module": "guardrails",
+        "resource": "patterns",
+        "verb": "delete"
+      },
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/guardrails/patterns/{pattern_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "pattern_id",
+          "flag": "pattern-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Pattern id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "If-Match",
+          "flag": "if-match",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "The `ETag` from the last GET. A mismatch returns 412."
+        },
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "GuardrailPattern",
+      "paginated": false,
+      "permission": "guardrails_workspace:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Delete a custom pattern: stop masking its matches."
+    },
+    {
+      "id": "guardrails.patterns.get",
+      "module": "guardrails",
+      "resource": "patterns",
+      "verb": "get",
+      "cli": {
+        "module": "guardrails",
+        "resource": "patterns",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/guardrails/patterns/{pattern_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "pattern_id",
+          "flag": "pattern-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Pattern id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "GuardrailPattern",
+      "paginated": false,
+      "permission": "guardrails_workspace:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one custom pattern."
+    },
+    {
+      "id": "guardrails.patterns.list",
+      "module": "guardrails",
+      "resource": "patterns",
+      "verb": "list",
+      "cli": {
+        "module": "guardrails",
+        "resource": "patterns",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/guardrails/patterns",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "GuardrailPatternPage",
+      "paginated": true,
+      "permission": "guardrails_workspace:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List custom patterns Guardrails masks."
+    },
+    {
+      "id": "guardrails.patterns.update",
+      "module": "guardrails",
+      "resource": "patterns",
+      "verb": "update",
+      "cli": {
+        "module": "guardrails",
+        "resource": "patterns",
+        "verb": "update"
+      },
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/guardrails/patterns/{pattern_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "pattern_id",
+          "flag": "pattern-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Pattern id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "If-Match",
+          "flag": "if-match",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "The `ETag` from the last GET. A mismatch returns 412."
+        },
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "GuardrailPatternUpdate",
+        "required": true
+      },
+      "response": "GuardrailPattern",
+      "paginated": false,
+      "permission": "guardrails_workspace:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Update a custom pattern: rename, change, or turn it off."
+    },
+    {
+      "id": "optimize.issues.get",
+      "module": "optimize",
+      "resource": "issues",
+      "verb": "get",
+      "cli": {
+        "module": "optimize",
+        "resource": "issues",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/optimize/issues/{issue_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "issue_id",
+          "flag": "issue-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Issue id, or the id of the old finding or anomaly."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "OptimizeIssueDetail",
+      "paginated": false,
+      "permission": "costops:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one Optimize Issue with its write-up."
+    },
+    {
+      "id": "optimize.issues.list",
+      "module": "optimize",
+      "resource": "issues",
+      "verb": "list",
+      "cli": {
+        "module": "optimize",
+        "resource": "issues",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/optimize/issues",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "connection_id",
+          "flag": "connection-id",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Only Issues on this cloud Connection. Find one with `workspace.connections.list?product=optimize`."
+        },
+        {
+          "name": "kind",
+          "flag": "kind",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "saving",
+              "change",
+              "limit",
+              "setup"
+            ]
+          },
+          "format": null,
+          "description": "Only this kind."
+        },
+        {
+          "name": "state",
+          "flag": "state",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "open",
+              "closed",
+              "all"
+            ]
+          },
+          "format": null,
+          "description": "`open` (open and in progress, the default), `closed`, or `all`."
+        },
+        {
+          "name": "severity",
+          "flag": "severity",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "format": null,
+          "description": "Only this severity."
+        },
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the title."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "OptimizeIssuePage",
+      "paginated": true,
+      "permission": "costops:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List Optimize Issues: savings, cost changes, limits and setup gaps."
+    },
+    {
+      "id": "optimize.overview.get",
+      "module": "optimize",
+      "resource": "overview",
+      "verb": "get",
+      "cli": {
+        "module": "optimize",
+        "resource": "overview",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/optimize/overview",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "connection_id",
+          "flag": "connection-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Cloud Connection with cost data. Find one with `workspace.connections.list?product=optimize`."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "CostOverview",
+      "paginated": false,
+      "permission": "costops:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get month spend, forecast, top services and open Optimize Issues for a cloud Connection."
+    },
+    {
+      "id": "org.audit.list",
+      "module": "org",
+      "resource": "audit",
+      "verb": "list",
+      "cli": {
+        "module": "org",
+        "resource": "audit",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/org/audit/events",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "since",
+          "flag": "since",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Only events at or after this time."
+        },
+        {
+          "name": "until",
+          "flag": "until",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Only events at or before this time."
+        },
+        {
+          "name": "workspace_id",
+          "flag": "workspace-id",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Only events in this workspace."
+        },
+        {
+          "name": "actor_id",
+          "flag": "actor-id",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Only events by this actor."
+        },
+        {
+          "name": "action",
+          "flag": "action",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Only this action."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "AuditEventPage",
+      "paginated": true,
+      "permission": "org:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List audit events: who did what across the organization."
+    },
+    {
+      "id": "org.usage.get",
+      "module": "org",
+      "resource": "usage",
+      "verb": "get",
+      "cli": {
+        "module": "org",
+        "resource": "usage",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/org/usage",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "since",
+          "flag": "since",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date",
+          "description": "First day, inclusive."
+        },
+        {
+          "name": "until",
+          "flag": "until",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date",
+          "description": "Last day, inclusive."
+        },
+        {
+          "name": "workspace_id",
+          "flag": "workspace-id",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Only this workspace."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "Usage",
+      "paginated": false,
+      "permission": "org:billing:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get credit usage: credits per day, workspace and feature."
+    },
+    {
+      "id": "policy.approval_mode.get",
+      "module": "policy",
+      "resource": "approval_mode",
+      "verb": "get",
+      "cli": {
+        "module": "policy",
+        "resource": "approval-mode",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/policy/approval-mode",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "ApprovalModeSettings",
+      "paginated": false,
+      "permission": "agent_policy:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get the approval mode: how agent actions get approved, per run type."
+    },
+    {
+      "id": "policy.approval_mode.update",
+      "module": "policy",
+      "resource": "approval_mode",
+      "verb": "update",
+      "cli": {
+        "module": "policy",
+        "resource": "approval-mode",
+        "verb": "update"
+      },
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/policy/approval-mode",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "If-Match",
+          "flag": "if-match",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "The `ETag` from the last GET. A mismatch returns 412."
+        },
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "ApprovalModeSettingsUpdate",
+        "required": true
+      },
+      "response": "ApprovalModeSettings",
+      "paginated": false,
+      "permission": "agent_policy:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Update the approval mode for one or more run types."
+    },
+    {
+      "id": "policy.rules.get",
+      "module": "policy",
+      "resource": "rules",
+      "verb": "get",
+      "cli": {
+        "module": "policy",
+        "resource": "rules",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/policy/rules/{rule_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "rule_id",
+          "flag": "rule-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Rule id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "PolicyRule",
+      "paginated": false,
+      "permission": "agent_policy:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one Rule."
+    },
+    {
+      "id": "policy.rules.list",
+      "module": "policy",
+      "resource": "rules",
+      "verb": "list",
+      "cli": {
+        "module": "policy",
+        "resource": "rules",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/policy/rules",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "status",
+          "flag": "status",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "proposed",
+                "active",
+                "dismissed",
+                "withdrawn",
+                "replaced"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these statuses."
+        },
+        {
+          "name": "effect",
+          "flag": "effect",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "allow",
+                "require_approval",
+                "deny"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these effects."
+        },
+        {
+          "name": "source",
+          "flag": "source",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "human",
+                "agent_proposal",
+                "runbook",
+                "legacy",
+                "system",
+                "grant",
+                "template"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these sources."
+        },
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the Rule."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "PolicyRulePage",
+      "paginated": true,
+      "permission": "agent_policy:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List Rules: what agents may do, must ask for, or may not do."
+    },
+    {
+      "id": "policy.rules.update",
+      "module": "policy",
+      "resource": "rules",
+      "verb": "update",
+      "cli": {
+        "module": "policy",
+        "resource": "rules",
+        "verb": "update"
+      },
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/policy/rules/{rule_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "rule_id",
+          "flag": "rule-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Rule id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "If-Match",
+          "flag": "if-match",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "The `ETag` from the last GET. A mismatch returns 412."
+        },
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "PolicyRuleUpdate",
+        "required": true
+      },
+      "response": "PolicyRule",
+      "paginated": false,
+      "permission": "agent_policy:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Accept, dismiss, turn off, restore or edit a Rule."
+    },
+    {
+      "id": "resolve.fixes.dismiss",
+      "module": "resolve",
+      "resource": "fixes",
+      "verb": "dismiss",
+      "cli": {
+        "module": "resolve",
+        "resource": "fixes",
+        "verb": "dismiss"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/resolve/fixes/{fix_id}/dismiss",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "fix_id",
+          "flag": "fix-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Fix id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "Fix",
+      "paginated": false,
+      "permission": "incidents:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Dismiss a fix: record that the remediation will not be carried out."
+    },
+    {
+      "id": "resolve.fixes.done",
+      "module": "resolve",
+      "resource": "fixes",
+      "verb": "done",
+      "cli": {
+        "module": "resolve",
+        "resource": "fixes",
+        "verb": "done"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/resolve/fixes/{fix_id}/done",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "fix_id",
+          "flag": "fix-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Fix id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "Fix",
+      "paginated": false,
+      "permission": "incidents:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Mark a fix as applied: record that the remediation was carried out."
+    },
+    {
+      "id": "resolve.fixes.get",
+      "module": "resolve",
+      "resource": "fixes",
+      "verb": "get",
+      "cli": {
+        "module": "resolve",
+        "resource": "fixes",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/fixes/{fix_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "fix_id",
+          "flag": "fix-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Fix id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "Fix",
+      "paginated": false,
+      "permission": "incidents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get a fix."
+    },
+    {
+      "id": "resolve.fixes.list",
+      "module": "resolve",
+      "resource": "fixes",
+      "verb": "list",
+      "cli": {
+        "module": "resolve",
+        "resource": "fixes",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/fixes",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "status",
+          "flag": "status",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "proposed",
+                "approved",
+                "applying",
+                "applied",
+                "verified",
+                "declined",
+                "failed",
+                "cancelled"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only fixes in these statuses."
+        },
+        {
+          "name": "source",
+          "flag": "source",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "incident_remediation",
+                "infra_change"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only fixes from these sources."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "FixPage",
+      "paginated": true,
+      "permission": "incidents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List fixes: remediations from incidents and infrastructure changes."
+    },
+    {
+      "id": "resolve.incidents.cancel_investigation",
+      "module": "resolve",
+      "resource": "incidents",
+      "verb": "cancel_investigation",
+      "cli": {
+        "module": "resolve",
+        "resource": "incidents",
+        "verb": "cancel-investigation"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/resolve/incidents/{incident_id}/investigations/{run_id}/cancel",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "incident_id",
+          "flag": "incident-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Incident id."
+        },
+        {
+          "name": "run_id",
+          "flag": "run-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Investigation run id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "InvestigationRun",
+      "paginated": false,
+      "permission": "incidents:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Cancel an investigation run that is still active."
+    },
+    {
+      "id": "resolve.incidents.get",
+      "module": "resolve",
+      "resource": "incidents",
+      "verb": "get",
+      "cli": {
+        "module": "resolve",
+        "resource": "incidents",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/incidents/{incident_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "incident_id",
+          "flag": "incident-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Incident id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "Incident",
+      "paginated": false,
+      "permission": "incidents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one incident."
+    },
+    {
+      "id": "resolve.incidents.get_investigation",
+      "module": "resolve",
+      "resource": "incidents",
+      "verb": "get_investigation",
+      "cli": {
+        "module": "resolve",
+        "resource": "incidents",
+        "verb": "get-investigation"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/incidents/{incident_id}/investigations/{run_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "incident_id",
+          "flag": "incident-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Incident id."
+        },
+        {
+          "name": "run_id",
+          "flag": "run-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Investigation run id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "InvestigationRun",
+      "paginated": false,
+      "permission": "incidents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get an investigation run: its status and timing."
+    },
+    {
+      "id": "resolve.incidents.investigate",
+      "module": "resolve",
+      "resource": "incidents",
+      "verb": "investigate",
+      "cli": {
+        "module": "resolve",
+        "resource": "incidents",
+        "verb": "investigate"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/resolve/incidents/{incident_id}/investigations",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "incident_id",
+          "flag": "incident-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Incident id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "InvestigationRun",
+      "paginated": false,
+      "permission": "incidents:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Start an investigation: run root cause analysis on an incident."
+    },
+    {
+      "id": "resolve.incidents.investigation",
+      "module": "resolve",
+      "resource": "incidents",
+      "verb": "investigation",
+      "cli": {
+        "module": "resolve",
+        "resource": "incidents",
+        "verb": "investigation"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/incidents/{incident_id}/investigation",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "incident_id",
+          "flag": "incident-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Incident id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "IncidentInvestigation",
+      "paginated": false,
+      "permission": "incidents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get an incident's root cause analysis: summary, causal graph, remediation."
+    },
+    {
+      "id": "resolve.incidents.list",
+      "module": "resolve",
+      "resource": "incidents",
+      "verb": "list",
+      "cli": {
+        "module": "resolve",
+        "resource": "incidents",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/incidents",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "status",
+          "flag": "status",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "OPEN",
+                "ACKNOWLEDGED",
+                "INVESTIGATING",
+                "IDENTIFIED",
+                "ON_HOLD",
+                "NOT_FOUND",
+                "FALSE_ALARM",
+                "RESOLVED",
+                "AUTO_RESOLVED"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these statuses."
+        },
+        {
+          "name": "bucket",
+          "flag": "bucket",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "ai_handling",
+                "needs_decision",
+                "not_started",
+                "resolved",
+                "dismissed",
+                "triaged"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these queue buckets."
+        },
+        {
+          "name": "severity",
+          "flag": "severity",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "critical",
+                "high",
+                "medium",
+                "low",
+                "info"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these severities."
+        },
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the title or description."
+        },
+        {
+          "name": "from",
+          "flag": "from",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Only incidents that occurred at or after this time."
+        },
+        {
+          "name": "to",
+          "flag": "to",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Only incidents that occurred before this time."
+        },
+        {
+          "name": "awaiting",
+          "flag": "awaiting",
+          "required": false,
+          "kind": {
+            "type": "boolean"
+          },
+          "format": null,
+          "description": "Only incidents with a runbook step waiting for approval."
+        },
+        {
+          "name": "children",
+          "flag": "children",
+          "required": false,
+          "kind": {
+            "type": "boolean"
+          },
+          "format": null,
+          "description": "Also list child incidents."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "IncidentPage",
+      "paginated": true,
+      "permission": "incidents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List incidents, newest first."
+    },
+    {
+      "id": "resolve.incidents.signals",
+      "module": "resolve",
+      "resource": "incidents",
+      "verb": "signals",
+      "cli": {
+        "module": "resolve",
+        "resource": "incidents",
+        "verb": "signals"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/incidents/{incident_id}/signals",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "incident_id",
+          "flag": "incident-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Incident id."
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "IncidentSignalPage",
+      "paginated": true,
+      "permission": "incidents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List the source alerts behind an incident."
+    },
+    {
+      "id": "resolve.incidents.update",
+      "module": "resolve",
+      "resource": "incidents",
+      "verb": "update",
+      "cli": {
+        "module": "resolve",
+        "resource": "incidents",
+        "verb": "update"
+      },
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/resolve/incidents/{incident_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "incident_id",
+          "flag": "incident-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Incident id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "If-Match",
+          "flag": "if-match",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "The `ETag` from the last GET. A mismatch returns 412."
+        },
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "IncidentUpdate",
+        "required": true
+      },
+      "response": "Incident",
+      "paginated": false,
+      "permission": "incidents:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Change an incident's status or severity."
+    },
+    {
+      "id": "resolve.incidents.verdict",
+      "module": "resolve",
+      "resource": "incidents",
+      "verb": "verdict",
+      "cli": {
+        "module": "resolve",
+        "resource": "incidents",
+        "verb": "verdict"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/incidents/{incident_id}/verdict",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "incident_id",
+          "flag": "incident-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Incident id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "IncidentVerdict",
+      "paginated": false,
+      "permission": "incidents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get the verdict of an incident investigation: root cause, confidence and the hypotheses weighed."
+    },
+    {
+      "id": "resolve.signals.create",
+      "module": "resolve",
+      "resource": "signals",
+      "verb": "create",
+      "cli": {
+        "module": "resolve",
+        "resource": "signals",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/resolve/signals",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "SignalCreate",
+        "required": true
+      },
+      "response": "SignalAccepted",
+      "paginated": false,
+      "permission": "incidents:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Send a signal: push an alert, deploy or change from your own systems."
+    },
+    {
+      "id": "resolve.signals.get",
+      "module": "resolve",
+      "resource": "signals",
+      "verb": "get",
+      "cli": {
+        "module": "resolve",
+        "resource": "signals",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/signals/{signal_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "signal_id",
+          "flag": "signal-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Signal id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "Signal",
+      "paginated": false,
+      "permission": "pulse:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one production event."
+    },
+    {
+      "id": "resolve.signals.list",
+      "module": "resolve",
+      "resource": "signals",
+      "verb": "list",
+      "cli": {
+        "module": "resolve",
+        "resource": "signals",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/resolve/signals",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "from",
+          "flag": "from",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Window start, inclusive. Default: 24 hours before `to`."
+        },
+        {
+          "name": "to",
+          "flag": "to",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Window end, exclusive. Default: now."
+        },
+        {
+          "name": "category",
+          "flag": "category",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "format": null,
+          "description": "Only these categories, for example `deploy`."
+        },
+        {
+          "name": "source",
+          "flag": "source",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "format": null,
+          "description": "Only these sources."
+        },
+        {
+          "name": "severity",
+          "flag": "severity",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "format": null,
+          "description": "Only these severities."
+        },
+        {
+          "name": "resource_id",
+          "flag": "resource-id",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Only signals about this resource id (for example an ARN)."
+        },
+        {
+          "name": "change",
+          "flag": "change",
+          "required": false,
+          "kind": {
+            "type": "boolean"
+          },
+          "format": null,
+          "description": "Only change events: deploys, config and scaling changes."
+        },
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the title."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "SignalPage",
+      "paginated": true,
+      "permission": "pulse:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List production events (deploys, changes, alerts) in a time window."
+    },
+    {
+      "id": "review.findings.get",
+      "module": "review",
+      "resource": "findings",
+      "verb": "get",
+      "cli": {
+        "module": "review",
+        "resource": "findings",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/review/findings/{finding_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "finding_id",
+          "flag": "finding-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Finding id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "ReviewFindingDetail",
+      "paginated": false,
+      "permission": "code_review:view",
+      "confirm": false,
+      "deprecated": true,
+      "summary": "Get one review finding with code context and suggested fix."
+    },
+    {
+      "id": "review.issues.get",
+      "module": "review",
+      "resource": "issues",
+      "verb": "get",
+      "cli": {
+        "module": "review",
+        "resource": "issues",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/review/issues/{issue_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "issue_id",
+          "flag": "issue-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Issue id, or the id of the review finding it holds."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "ReviewIssueDetail",
+      "paginated": false,
+      "permission": "code_review:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one Review Issue with its write-up."
+    },
+    {
+      "id": "review.issues.list",
+      "module": "review",
+      "resource": "issues",
+      "verb": "list",
+      "cli": {
+        "module": "review",
+        "resource": "issues",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/review/issues",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "kind",
+          "flag": "kind",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "change",
+              "pipeline",
+              "pattern",
+              "hotspot",
+              "risk",
+              "debt",
+              "test_gap"
+            ]
+          },
+          "format": null,
+          "description": "Only this kind."
+        },
+        {
+          "name": "state",
+          "flag": "state",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "open",
+              "closed",
+              "all"
+            ]
+          },
+          "format": null,
+          "description": "`open` (open and in progress, the default), `closed`, or `all`."
+        },
+        {
+          "name": "severity",
+          "flag": "severity",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "format": null,
+          "description": "Only this severity."
+        },
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the title or legacy reference."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ReviewIssuePage",
+      "paginated": true,
+      "permission": "code_review:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List Review Issues: problems Review found in changes, pipelines and repositories."
+    },
+    {
+      "id": "review.releases.get",
+      "module": "review",
+      "resource": "releases",
+      "verb": "get",
+      "cli": {
+        "module": "review",
+        "resource": "releases",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/review/releases/{release_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "release_id",
+          "flag": "release-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Release id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "ReleaseDetail",
+      "paginated": false,
+      "permission": "code_review:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one release: blockers, risk factors, next actions, decision."
+    },
+    {
+      "id": "review.releases.list",
+      "module": "review",
+      "resource": "releases",
+      "verb": "list",
+      "cli": {
+        "module": "review",
+        "resource": "releases",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/review/releases",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "project",
+          "flag": "project",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Repository path."
+        },
+        {
+          "name": "track",
+          "flag": "track",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Release track."
+        },
+        {
+          "name": "status",
+          "flag": "status",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "analyzing",
+                "failed",
+                "blocked",
+                "clear",
+                "shipped_anyway",
+                "superseded"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these statuses."
+        },
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the head or base ref."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ReleasePage",
+      "paginated": true,
+      "permission": "code_review:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List releases and their risk status."
+    },
+    {
+      "id": "review.reviews.findings",
+      "module": "review",
+      "resource": "reviews",
+      "verb": "findings",
+      "cli": {
+        "module": "review",
+        "resource": "reviews",
+        "verb": "findings"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/review/reviews/{review_id}/findings",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "review_id",
+          "flag": "review-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Review id."
+        }
+      ],
+      "query_params": [
+        {
+          "name": "resolved",
+          "flag": "resolved",
+          "required": false,
+          "kind": {
+            "type": "boolean"
+          },
+          "format": null,
+          "description": "Only resolved (`true`) or open (`false`) findings."
+        },
+        {
+          "name": "severity",
+          "flag": "severity",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "critical",
+                "high",
+                "medium",
+                "low"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these severities."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ReviewFindingPage",
+      "paginated": true,
+      "permission": "code_review:view",
+      "confirm": false,
+      "deprecated": true,
+      "summary": "List a review's findings, most severe first."
+    },
+    {
+      "id": "review.reviews.get",
+      "module": "review",
+      "resource": "reviews",
+      "verb": "get",
+      "cli": {
+        "module": "review",
+        "resource": "reviews",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/review/reviews/{review_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "review_id",
+          "flag": "review-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Review id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "ReviewDetail",
+      "paginated": false,
+      "permission": "code_review:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one review: verdict, score, summary, counts."
+    },
+    {
+      "id": "review.reviews.list",
+      "module": "review",
+      "resource": "reviews",
+      "verb": "list",
+      "cli": {
+        "module": "review",
+        "resource": "reviews",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/review/reviews",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "state",
+          "flag": "state",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "open",
+                "merged",
+                "closed",
+                "locked",
+                "unknown"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these merge request states."
+        },
+        {
+          "name": "merged",
+          "flag": "merged",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "date-time",
+          "description": "Only merge requests merged at or after this time."
+        },
+        {
+          "name": "status",
+          "flag": "status",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "queued",
+                "in_review",
+                "review_complete",
+                "filtered",
+                "failed",
+                "stopped"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these review statuses."
+        },
+        {
+          "name": "verdict",
+          "flag": "verdict",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "in_review",
+                "approved",
+                "review_suggested",
+                "changes_requested",
+                "failed",
+                "filtered",
+                "stopped"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these verdicts."
+        },
+        {
+          "name": "provider",
+          "flag": "provider",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "gitlab",
+              "github",
+              "bitbucket",
+              "azure_devops",
+              "aws_codecommit"
+            ]
+          },
+          "format": null,
+          "description": "Code host."
+        },
+        {
+          "name": "project",
+          "flag": "project",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Repository path, for example `group/project`."
+        },
+        {
+          "name": "number",
+          "flag": "number",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": null,
+            "maximum": null
+          },
+          "format": null,
+          "description": "Merge request or pull request number. Use with `provider` and `project`."
+        },
+        {
+          "name": "author",
+          "flag": "author",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "format": null,
+          "description": "Only these authors; `me` is the caller."
+        },
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the title, repository path or number."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ReviewPage",
+      "paginated": true,
+      "permission": "code_review:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List reviewed merge requests: find a PR's review, or what merged."
+    },
+    {
+      "id": "review.reviews.run",
+      "module": "review",
+      "resource": "reviews",
+      "verb": "run",
+      "cli": {
+        "module": "review",
+        "resource": "reviews",
+        "verb": "run"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/review/reviews/{review_id}/runs",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "review_id",
+          "flag": "review-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Review id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "ReviewRunCreate",
+        "required": false
+      },
+      "response": "ReviewRun",
+      "paginated": false,
+      "permission": "code_review:resolve",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Run the review again on the merge request's latest commit."
+    },
+    {
+      "id": "token.get",
+      "module": "token",
+      "resource": null,
+      "verb": "get",
+      "cli": {
+        "module": "token",
+        "resource": null,
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/token",
+      "workspace_scoped": false,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "Token",
+      "paginated": false,
+      "permission": null,
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Read the calling token: user, role, permissions, allowed workspaces, expiry."
+    },
+    {
+      "id": "workspace.agents.list",
+      "module": "workspace",
+      "resource": "agents",
+      "verb": "list",
+      "cli": {
+        "module": "workspace",
+        "resource": "agents",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workspace/agents",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the alias, title, or role."
+        },
+        {
+          "name": "type",
+          "flag": "type",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "default",
+              "custom"
+            ]
+          },
+          "format": null,
+          "description": "Only agents of this type."
+        },
+        {
+          "name": "active",
+          "flag": "active",
+          "required": false,
+          "kind": {
+            "type": "boolean"
+          },
+          "format": null,
+          "description": "When set, return only active or only inactive agents."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "AgentPage",
+      "paginated": true,
+      "permission": "agents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List agents in this workspace."
+    },
+    {
+      "id": "workspace.connections.get",
+      "module": "workspace",
+      "resource": "connections",
+      "verb": "get",
+      "cli": {
+        "module": "workspace",
+        "resource": "connections",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workspace/connections/{connection_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "connection_id",
+          "flag": "connection-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Connection id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "ConnectionDetail",
+      "paginated": false,
+      "permission": "agents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get one Connection: status, status message, tools, latest test."
+    },
+    {
+      "id": "workspace.connections.list",
+      "module": "workspace",
+      "resource": "connections",
+      "verb": "list",
+      "cli": {
+        "module": "workspace",
+        "resource": "connections",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workspace/connections",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Text in the name, prefix or alias."
+        },
+        {
+          "name": "kind",
+          "flag": "kind",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "builtin",
+              "mcp"
+            ]
+          },
+          "format": null,
+          "description": "Only this kind."
+        },
+        {
+          "name": "status",
+          "flag": "status",
+          "required": false,
+          "kind": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "connected",
+                "testing",
+                "disconnecting",
+                "error"
+              ]
+            }
+          },
+          "format": null,
+          "description": "Only these statuses."
+        },
+        {
+          "name": "product",
+          "flag": "product",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "optimize"
+            ]
+          },
+          "format": null,
+          "description": "Only Connections this product can use."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "ConnectionPage",
+      "paginated": true,
+      "permission": "agents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List installed Connections with their status."
+    },
+    {
+      "id": "workspace.connections.test",
+      "module": "workspace",
+      "resource": "connections",
+      "verb": "test",
+      "cli": {
+        "module": "workspace",
+        "resource": "connections",
+        "verb": "test"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workspace/connections/{connection_id}/tests",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "connection_id",
+          "flag": "connection-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Connection id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": null,
+      "response": "ConnectionTest",
+      "paginated": false,
+      "permission": "connectors:edit",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Start a new test of a Connection."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validate contract artifacts
+        run: |
+          python3 -m json.tool openapi.json > /dev/null
+          python3 -m json.tool operations.json > /dev/null
+          python3 -m json.tool manifest.json > /dev/null
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" openapi.json operations.json manifest.json \
+            --title "cloudthinker-api $TAG" \
+            --generate-notes

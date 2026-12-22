@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "source_commit": "2f75c1a69f8ce4fa1f5b6f2fa9974731c45eafd4",
+  "dirty": false,
+  "contract_sha256": "f3b3a9adad380b8cb06df2c1fb2f42d7247149fdc4d705ef971a3318c3e56291",
+  "operations": 79,
+  "generators": {
+    "cloudthinker-spec": "source-commit",
+    "datamodel-code-generator": "0.90.0",
+    "openapi-typescript": "7.8.0",
+    "oxfmt": "0.72.0",
+    "ruff": "0.15.20",
+    "typescript": "5.9.3"
+  },
+  "files": {
+    ".github/workflows/ci.yml": "80dc06ac4d5eb11f1c7ee12884e8570d738521f3fa5b39660f656354247dd9bc",
+    ".github/workflows/release.yml": "2d38fe229c433d05be1dae205f5e43203d5166f11594e407fc0b663211ebb479",
+    "CHANGELOG.md": "0a3c60feec5c367f434eb20e3d7137d2a2da594e838516c71151a131a65a7b1b",
+    "CODE_OF_CONDUCT.md": "3919c2a3cae6c1ce54bfdf44e1a6a0f14e2d22d7f4794951536819b0082a2a0f",
+    "CONTRIBUTING.md": "ea45798677828dadd6ba15218c16a3da4f09cb557e6662b14c16c427fb59466e",
+    "LICENSE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "NOTICE": "c0421f8e0fea49a4a0ab1fc7678b6fd8005c6b70e39f21a890eb526e6cb2461d",
+    "README.md": "0003cd3ea2f6873995a24f4c09a7a886d7f361b1d4fbe4139bd7107839bdce1d",
+    "SECURITY.md": "1f5c3b3601a75a409e3ea5da904e2df8a1f7690ea6ef4fdb6e1d092bcfd924c4",
+    "openapi.json": "f3b3a9adad380b8cb06df2c1fb2f42d7247149fdc4d705ef971a3318c3e56291",
+    "operations.json": "455c7b6cea828b79d46885231e7bfb878788a92b2b5462be1dc6cbd9dc7cefe7"
+  }
+}
