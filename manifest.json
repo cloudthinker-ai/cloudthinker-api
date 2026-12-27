@@ -1,9 +1,9 @@
 {
   "format_version": 1,
-  "source_commit": "9ba5951f169ef980fadae8c117f5eef9c60486ae",
+  "source_commit": "7eabb4cecc8ac32b15b7f73a6ee44d09ebcb703e",
   "dirty": false,
-  "contract_sha256": "624ac01d81f564a7a036a3a968b2d1efc0a44e45f6eb69687c252325ec129fb2",
-  "operations": 83,
+  "contract_sha256": "4e68bd4a0a912f41ee55844f5a3181a08cc36a02a3079f6e181fcedeaf0c2dd5",
+  "operations": 84,
   "generators": {
     "cloudthinker-spec": "source-commit",
     "datamodel-code-generator": "0.90.0",
@@ -22,7 +22,7 @@
     "NOTICE": "c0421f8e0fea49a4a0ab1fc7678b6fd8005c6b70e39f21a890eb526e6cb2461d",
     "README.md": "0003cd3ea2f6873995a24f4c09a7a886d7f361b1d4fbe4139bd7107839bdce1d",
     "SECURITY.md": "1f5c3b3601a75a409e3ea5da904e2df8a1f7690ea6ef4fdb6e1d092bcfd924c4",
-    "openapi.json": "624ac01d81f564a7a036a3a968b2d1efc0a44e45f6eb69687c252325ec129fb2",
-    "operations.json": "046ac963a3e094c8a844bc00226bb8e1633fd91834474f4c39a19cd5fc62e612"
+    "openapi.json": "4e68bd4a0a912f41ee55844f5a3181a08cc36a02a3079f6e181fcedeaf0c2dd5",
+    "operations.json": "e5036fbb820b3dab4f38ae7c449c193671eeae2cf3b7d7ea948da4f3d82271ba"
   }
 }

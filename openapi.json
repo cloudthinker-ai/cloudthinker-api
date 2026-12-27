@@ -2548,6 +2548,57 @@
         "x-audience": "public"
       }
     },
+    "/v1/workspaces/{workspace_id}/workspace/connections/gcp/keyless-setup-info": {
+      "get": {
+        "operationId": "workspace.connections.gcp_keyless_setup_info",
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Get GCP keyless setup parameters for this workspace.",
+        "description": "Returns the non-secret Workload Identity Federation parameters needed to connect GCP without a service account key.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/WorkspaceId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GcpKeylessSetupInfo"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-permission": "agents:view",
+        "x-audience": "public"
+      }
+    },
     "/v1/workspaces/{workspace_id}/workspace/connections/{connection_id}": {
       "get": {
         "operationId": "workspace.connections.get",
@@ -6080,7 +6131,7 @@
           "connections"
         ],
         "summary": "List Connections eligible for direct execution and their read/write capabilities.",
-        "description": "Returns workspace Connections available on the direct CLI execution lane along with read/write switch and read-only status.",
+        "description": "Returns workspace Connections available for direct Connection execution along with read/write switch and read-only status.",
         "parameters": [
           {
             "$ref": "#/components/parameters/WorkspaceId"
@@ -8996,6 +9047,66 @@
         "required": [
           "key",
           "value"
+        ]
+      },
+      "GcpKeylessSetupInfo": {
+        "type": "object",
+        "title": "GcpKeylessSetupInfo",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "aws_account_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pool_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service_account_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "session_arn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "attribute_mapping": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "attribute_condition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "available"
         ]
       },
       "ConnectionPage": {
@@ -15946,6 +16057,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "payload_digest": {
+            "type": "string"
           },
           "status": {
             "$ref": "#/components/schemas/ConnectionExecStatus"

@@ -4613,6 +4613,30 @@
       "summary": "List agents in this workspace."
     },
     {
+      "id": "workspace.connections.gcp_keyless_setup_info",
+      "module": "workspace",
+      "resource": "connections",
+      "verb": "gcp_keyless_setup_info",
+      "cli": {
+        "module": "workspace",
+        "resource": "connections",
+        "verb": "gcp-keyless-setup-info"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workspace/connections/gcp/keyless-setup-info",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "GcpKeylessSetupInfo",
+      "paginated": false,
+      "permission": "agents:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Get GCP keyless setup parameters for this workspace."
+    },
+    {
       "id": "workspace.connections.get",
       "module": "workspace",
       "resource": "connections",
