@@ -863,7 +863,7 @@
       "permission": "appsec:run",
       "confirm": false,
       "deprecated": false,
-      "summary": "Start a static code audit of a tag from CI."
+      "summary": "Start a static code audit from CI."
     },
     {
       "id": "cyber.audits.get",
@@ -2053,6 +2053,221 @@
       "confirm": false,
       "deprecated": false,
       "summary": "Update a custom pattern: rename, change, or turn it off."
+    },
+    {
+      "id": "library.items.create",
+      "module": "library",
+      "resource": "items",
+      "verb": "create",
+      "cli": {
+        "module": "library",
+        "resource": "items",
+        "verb": "create"
+      },
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/library/items",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "LibraryItemCreate",
+        "required": true
+      },
+      "response": "LibraryItem",
+      "paginated": false,
+      "permission": "docs:create",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Create a Library folder, page or file."
+    },
+    {
+      "id": "library.items.get",
+      "module": "library",
+      "resource": "items",
+      "verb": "get",
+      "cli": {
+        "module": "library",
+        "resource": "items",
+        "verb": "get"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/library/items/{item_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "item_id",
+          "flag": "item-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Library item id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body": null,
+      "response": "LibraryItemDetail",
+      "paginated": false,
+      "permission": "docs:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Read a Library item and its current text."
+    },
+    {
+      "id": "library.items.list",
+      "module": "library",
+      "resource": "items",
+      "verb": "list",
+      "cli": {
+        "module": "library",
+        "resource": "items",
+        "verb": "list"
+      },
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/library/items",
+      "workspace_scoped": true,
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "flag": "search",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Words to find in names and text. An item matches when it holds every word."
+        },
+        {
+          "name": "folder_id",
+          "flag": "folder-id",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Only items directly in this folder. Without it or `search`, the top-level folders."
+        },
+        {
+          "name": "kind",
+          "flag": "kind",
+          "required": false,
+          "kind": {
+            "type": "enum",
+            "values": [
+              "folder",
+              "page",
+              "file",
+              "artifact"
+            ]
+          },
+          "format": null,
+          "description": "Only this kind. Pages, files and Artifacts live in folders, so add `search` or `folder_id`."
+        },
+        {
+          "name": "limit",
+          "flag": "limit",
+          "required": false,
+          "kind": {
+            "type": "integer",
+            "minimum": 1.0,
+            "maximum": 100.0
+          },
+          "format": null,
+          "description": "Items per page."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "`next_cursor` from the previous page."
+        }
+      ],
+      "header_params": [],
+      "body": null,
+      "response": "LibraryItemPage",
+      "paginated": true,
+      "permission": "docs:view",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "List or search Library items: folders, pages, files and Artifacts."
+    },
+    {
+      "id": "library.items.update",
+      "module": "library",
+      "resource": "items",
+      "verb": "update",
+      "cli": {
+        "module": "library",
+        "resource": "items",
+        "verb": "update"
+      },
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/library/items/{item_id}",
+      "workspace_scoped": true,
+      "path_params": [
+        {
+          "name": "item_id",
+          "flag": "item-id",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": "uuid",
+          "description": "Library item id."
+        }
+      ],
+      "query_params": [],
+      "header_params": [
+        {
+          "name": "If-Match",
+          "flag": "if-match",
+          "required": true,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "The `ETag` from the last GET. A mismatch returns 412."
+        },
+        {
+          "name": "Idempotency-Key",
+          "flag": "idempotency-key",
+          "required": false,
+          "kind": {
+            "type": "string"
+          },
+          "format": null,
+          "description": "Unique per logical write. A retry with the same key and body returns the first result."
+        }
+      ],
+      "body": {
+        "schema": "LibraryItemUpdate",
+        "required": true
+      },
+      "response": "LibraryItem",
+      "paginated": false,
+      "permission": "docs:create",
+      "confirm": false,
+      "deprecated": false,
+      "summary": "Replace the text of a page or file. History is kept."
     },
     {
       "id": "optimize.issues.get",
@@ -3452,7 +3667,7 @@
       },
       "response": "SignalAccepted",
       "paginated": false,
-      "permission": "incidents:edit",
+      "permission": "signals:create",
       "confirm": false,
       "deprecated": false,
       "summary": "Send a signal: push an alert, deploy or change from your own systems."
